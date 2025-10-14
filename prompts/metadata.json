@@ -1,0 +1,26 @@
+{
+  "short_5k.txt": {
+    "expected_tokens": 5390,
+    "description": "AI research paper Q&A - short context (~5K tokens)",
+    "source": "synthetic",
+    "recommended_max_tokens": 512
+  },
+  "medium_10k.txt": {
+    "expected_tokens": 8719,
+    "description": "AI research paper Q&A - medium context (~9K tokens)",
+    "source": "synthetic",
+    "recommended_max_tokens": 512
+  },
+  "long_20k.txt": {
+    "expected_tokens": 16729,
+    "description": "AI research paper Q&A - long context (~17K tokens)",
+    "source": "synthetic",
+    "recommended_max_tokens": 512
+  },
+  "extreme_54k.txt": {
+    "expected_tokens": 54698,
+    "description": "AI research paper Q&A - extreme context (~55K tokens)",
+    "source": "synthetic_concatenated",
+    "recommended_max_tokens": 512
+  }
+}

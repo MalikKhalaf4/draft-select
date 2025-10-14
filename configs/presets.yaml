@@ -1,0 +1,77 @@
+# DraftSelect Preset Configurations
+#
+# These presets are based on empirical analysis across multiple context lengths.
+# See long_context_analysis_final.md for detailed performance characteristics.
+
+presets:
+  testing:
+    top_k: 4
+    n_init: 4
+    n_local: 4
+    description: "Extreme compression (~99%) - for testing only"
+    compression: "~99%"
+    use_case: "Testing edge cases and maximum compression"
+
+  aggressive:
+    top_k: 8
+    n_init: 4
+    n_local: 32
+    description: "High compression (~92%) - risky, can degrade performance"
+    compression: "~92%"
+    use_case: "When memory is extremely constrained"
+    warning: "Showed -19% degradation at 8.7K tokens in testing"
+
+  moderate:
+    top_k: 16
+    n_init: 4
+    n_local: 64
+    description: "Balanced compression (~85%)"
+    compression: "~85%"
+    use_case: "General purpose when memory is a concern"
+
+  conservative:
+    top_k: 32
+    n_init: 8
+    n_local: 128
+    description: "Safe compression (~75%) with good performance"
+    compression: "~75%"
+    use_case: "Production deployments with moderate memory constraints"
+
+  very_conservative:
+    top_k: 64
+    n_init: 16
+    n_local: 256
+    description: "Most robust configuration (~60%) - RECOMMENDED"
+    compression: "~60%"
+    use_case: "Default choice for most use cases"
+    performance: "+12.3% average improvement across all contexts"
+    recommendation: "Best overall performer - use this as default"
+
+  extreme:
+    top_k: 128
+    n_init: 32
+    n_local: 512
+    description: "Minimal compression (~40%) - maximum quality"
+    compression: "~40%"
+    use_case: "When quality is paramount and memory is available"
+
+# Model configurations
+models:
+  default:
+    target: "meta-llama/Llama-2-7b-chat-hf"
+    draft: "TinyLlama/TinyLlama-1.1B-Chat-v1.0"
+    note: "Size ratio 6.4:1 is suboptimal (recommended: 2-3:1)"
+
+# Generation defaults
+generation:
+  max_new_tokens: 512
+  do_sample: false
+  temperature: 1.0
+  top_p: 1.0
+  use_cache: true
+
+# Benchmark defaults
+benchmark:
+  warmup_runs: 1
+  verbose: true
+  clear_cache_between_runs: true
